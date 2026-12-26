@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  python:
+    python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,14 +14,13 @@ jobs:
         with: { python-version: "3.13", cache: pip }
       - run: pip install -r requirements-dev.txt
       - run: mypy
-      # Tắt JIT để đo được độ phủ bên trong các hàm Numba
       - run: pytest --cov
-  env:
-    NUMBA_DISABLE_JIT: "1"
-    MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
+        env:
+          NUMBA_DISABLE_JIT: "1"
+          MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
       - run: pytest
-  env:
-    MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
+        env:
+          MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
 
   web:
     runs-on: ubuntu-latest
