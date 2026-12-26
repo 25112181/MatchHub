@@ -16,8 +16,12 @@ jobs:
       - run: mypy
       # Tắt JIT để đo được độ phủ bên trong các hàm Numba
       - run: pytest --cov
-        env: { NUMBA_DISABLE_JIT: "1" }
+  env:
+    NUMBA_DISABLE_JIT: "1"
+    MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
       - run: pytest
+  env:
+    MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
 
   web:
     runs-on: ubuntu-latest
