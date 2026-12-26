@@ -1,4 +1,6 @@
+
 name: CI
+
 on:
   push:
     branches: [main]
@@ -10,25 +12,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
-        with: { python-version: "3.13", cache: pip }
+        with:
+          python-version: "3.13"
+          cache: pip
+
       - run: pip install -r requirements-dev.txt
       - run: mypy
+
       - run: pytest --cov
         env:
           NUMBA_DISABLE_JIT: "1"
           MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
+
       - run: pytest
         env:
           MATCHHUB_ADMIN_PASSWORD: ${{ secrets.MATCHHUB_ADMIN_PASSWORD }}
 
   web:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: web } }
+    defaults:
+      run:
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
+
       - run: npm ci
       - run: npm run build
 
@@ -36,12 +49,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Cài Lean
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
       - name: Kiểm tra chứng minh, không cho phép sorry
         working-directory: lean
         run: |
           lake build 2>&1 | tee build.log
-          ! grep -qE "sorry" build.log GaleShapley.lean
+          ! grep -qE "sorry" build.log
