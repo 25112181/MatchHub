@@ -21,8 +21,8 @@ from matchhub_core.gale_shapley import student_optimal_python
 
 from . import seed, service
 from .auth import current_user, need, sign_in, hash_password
-from .db import (Base, Company, Position, Preference, SessionLocal, Student, User, engine, get_db,
-                 get_setting, set_setting)
+from .db import (Base, Company, Login, Position, Preference, SessionLocal, Student, User, engine, get_db,
+                get_setting, set_setting)
 
 DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
 
@@ -223,7 +223,7 @@ def reset_student_password(
     body: dict,
     db: Session = Depends(get_db),
     user: User = Depends(need("admin")),
-):
+) -> dict[str, str]:
     password = str(body.get("password", ""))
 
     if len(password) < 8:
