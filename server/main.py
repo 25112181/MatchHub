@@ -20,7 +20,7 @@ from matchhub_core import Instance, InvalidInstance
 from matchhub_core.gale_shapley import student_optimal_python
 
 from . import seed, service
-from .auth import current_user, need, sign_in
+from .auth import current_user, need, sign_in, hash_password
 from .db import (Base, Company, Position, Preference, SessionLocal, Student, User, engine, get_db,
                  get_setting, set_setting)
 
@@ -217,7 +217,37 @@ def company_rank(pid: int, body: Ranking, user: User = Depends(need("company")),
 
 admin = Depends(need("admin"))
 
+@app.post("/api/admin/students/{username}/reset-password")
+def reset_student_password(
+    username: str,
+    body: dict,
+    db: Session = Depends(get_db),
+    user: User = Depends(need("admin")),
+):
+    password = str(body.get("password", ""))
 
+    if len(password) < 8:
+        raise HTTPException(400, "Mật khẩu phải có ít nhất 8 ký tự.")
+
+    student = db.scalar(
+        select(User).where(
+            User.username == username,
+            User.role == "student"
+        )
+    )
+
+    if student is None:
+        raise HTTPException(404, "Không tìm thấy tài khoản sinh viên.")
+
+    student.password = hash_password(password)
+
+    db.query(Login).filter(
+        Login.user_id == student.id
+    ).delete(synchronize_session=False)
+
+    db.commit()
+
+    return {"message": "Đặt lại mật khẩu thành công."}
 @app.get("/api/admin/overview", dependencies=[admin])
 def overview(db: Session = Depends(get_db)) -> dict[str, Any]:
     chosen, ranked = service.load_prefs(db, "student"), service.load_prefs(db, "position")
