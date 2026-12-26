@@ -1,0 +1,28 @@
+[project]
+name = "matchhub"
+version = "1.0.0"
+description = "Ghép cặp thực tập và phân phòng ký túc xá"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["matchhub_core"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["matchhub_core", "server"]
+disallow_untyped_defs = true
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "numba.*", "networkx.*"]
+ignore_missing_imports = true

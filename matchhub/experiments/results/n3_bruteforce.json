@@ -1,0 +1,91 @@
+{
+ "roommates": [
+  {
+   "n": 4,
+   "count": 300,
+   "ok": 300,
+   "solvable": 285,
+   "certificate": 300
+  },
+  {
+   "n": 6,
+   "count": 300,
+   "ok": 300,
+   "solvable": 272,
+   "certificate": 300
+  },
+  {
+   "n": 8,
+   "count": 300,
+   "ok": 300,
+   "solvable": 270,
+   "certificate": 300
+  },
+  {
+   "n": 10,
+   "count": 100,
+   "ok": 100,
+   "solvable": 84,
+   "certificate": 100
+  }
+ ],
+ "enumeration": [
+  {
+   "n": 3,
+   "count": 100,
+   "ok": 100,
+   "fair": 100,
+   "mean": 1.31
+  },
+  {
+   "n": 4,
+   "count": 100,
+   "ok": 100,
+   "fair": 100,
+   "mean": 1.56
+  },
+  {
+   "n": 5,
+   "count": 100,
+   "ok": 100,
+   "fair": 100,
+   "mean": 1.63
+  },
+  {
+   "n": 6,
+   "count": 100,
+   "ok": 100,
+   "fair": 100,
+   "mean": 1.91
+  },
+  {
+   "n": 7,
+   "count": 20,
+   "ok": 20,
+   "fair": 20,
+   "mean": 2.2
+  },
+  {
+   "n": 8,
+   "count": 20,
+   "ok": 20,
+   "fair": 20,
+   "mean": 2.6
+  },
+  {
+   "n": 9,
+   "count": 10,
+   "ok": 10,
+   "fair": 10,
+   "mean": 2.5
+  },
+  {
+   "n": 10,
+   "count": 10,
+   "ok": 10,
+   "fair": 10,
+   "mean": 2.6
+  }
+ ],
+ "elapsed": 0.5664935429999787
+}

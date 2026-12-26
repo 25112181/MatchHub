@@ -1,0 +1,682 @@
+{
+ "dormitory": [
+  {
+   "n": 12,
+   "seed": 0,
+   "lb": 12,
+   "ub": 12,
+   "certified": true,
+   "gap": 0.0,
+   "time": 1.259252978999939
+  },
+  {
+   "n": 12,
+   "seed": 1,
+   "lb": 15,
+   "ub": 15,
+   "certified": true,
+   "gap": 0.0,
+   "time": 1.0649177330001294
+  },
+  {
+   "n": 12,
+   "seed": 2,
+   "lb": 13,
+   "ub": 13,
+   "certified": true,
+   "gap": 0.0,
+   "time": 1.1128002170003128
+  },
+  {
+   "n": 12,
+   "seed": 3,
+   "lb": 14,
+   "ub": 14,
+   "certified": true,
+   "gap": 0.0,
+   "time": 0.7333105390002856
+  },
+  {
+   "n": 12,
+   "seed": 4,
+   "lb": 14,
+   "ub": 14,
+   "certified": true,
+   "gap": 0.0,
+   "time": 0.7336936970000352
+  },
+  {
+   "n": 24,
+   "seed": 0,
+   "lb": 23,
+   "ub": 40,
+   "certified": false,
+   "gap": 0.7391304347826086,
+   "time": 20.01170180500003
+  },
+  {
+   "n": 24,
+   "seed": 1,
+   "lb": 24,
+   "ub": 38,
+   "certified": false,
+   "gap": 0.5833333333333334,
+   "time": 20.013133370000105
+  },
+  {
+   "n": 24,
+   "seed": 2,
+   "lb": 24,
+   "ub": 37,
+   "certified": false,
+   "gap": 0.5416666666666666,
+   "time": 20.015286491999632
+  },
+  {
+   "n": 24,
+   "seed": 3,
+   "lb": 26,
+   "ub": 40,
+   "certified": false,
+   "gap": 0.5384615384615384,
+   "time": 20.01476996800011
+  },
+  {
+   "n": 24,
+   "seed": 4,
+   "lb": 23,
+   "ub": 32,
+   "certified": false,
+   "gap": 0.391304347826087,
+   "time": 20.012806729000204
+  },
+  {
+   "n": 60,
+   "seed": 0,
+   "lb": 47,
+   "ub": 120,
+   "certified": false,
+   "gap": 1.553191489361702,
+   "time": 0.022176481999849784
+  },
+  {
+   "n": 60,
+   "seed": 1,
+   "lb": 48,
+   "ub": 120,
+   "certified": false,
+   "gap": 1.5,
+   "time": 0.011109760000181268
+  },
+  {
+   "n": 60,
+   "seed": 2,
+   "lb": 49,
+   "ub": 120,
+   "certified": false,
+   "gap": 1.4489795918367347,
+   "time": 0.02228440299995782
+  },
+  {
+   "n": 60,
+   "seed": 3,
+   "lb": 40,
+   "ub": 120,
+   "certified": false,
+   "gap": 2.0,
+   "time": 0.015133505999983754
+  },
+  {
+   "n": 60,
+   "seed": 4,
+   "lb": 49,
+   "ub": 120,
+   "certified": false,
+   "gap": 1.4489795918367347,
+   "time": 0.01823803199977192
+  },
+  {
+   "n": 120,
+   "seed": 0,
+   "lb": 85,
+   "ub": 240,
+   "certified": false,
+   "gap": 1.8235294117647058,
+   "time": 0.08171690200015291
+  },
+  {
+   "n": 120,
+   "seed": 1,
+   "lb": 86,
+   "ub": 240,
+   "certified": false,
+   "gap": 1.7906976744186047,
+   "time": 0.08125025199979063
+  },
+  {
+   "n": 120,
+   "seed": 2,
+   "lb": 84,
+   "ub": 240,
+   "certified": false,
+   "gap": 1.8571428571428572,
+   "time": 0.08135012499997174
+  },
+  {
+   "n": 120,
+   "seed": 3,
+   "lb": 78,
+   "ub": 240,
+   "certified": false,
+   "gap": 2.076923076923077,
+   "time": 0.08117507399992974
+  },
+  {
+   "n": 120,
+   "seed": 4,
+   "lb": 82,
+   "ub": 240,
+   "certified": false,
+   "gap": 1.9268292682926829,
+   "time": 0.08582570399994438
+  }
+ ],
+ "diversity": [
+  {
+   "n": 20,
+   "ratio": 0.25,
+   "seed": 0,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.20693727299976672
+  },
+  {
+   "n": 20,
+   "ratio": 0.25,
+   "seed": 1,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.10134943499997462
+  },
+  {
+   "n": 20,
+   "ratio": 0.25,
+   "seed": 2,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.10220055800027694
+  },
+  {
+   "n": 20,
+   "ratio": 0.25,
+   "seed": 3,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.10393077600019751
+  },
+  {
+   "n": 20,
+   "ratio": 0.25,
+   "seed": 4,
+   "violated": true,
+   "lb": 25,
+   "ub": 25,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 8.622983526000098
+  },
+  {
+   "n": 20,
+   "ratio": 0.5,
+   "seed": 0,
+   "violated": true,
+   "lb": 19,
+   "ub": 19,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 10.27272465399983
+  },
+  {
+   "n": 20,
+   "ratio": 0.5,
+   "seed": 1,
+   "violated": true,
+   "lb": 8,
+   "ub": 8,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 3.9908643759999904
+  },
+  {
+   "n": 20,
+   "ratio": 0.5,
+   "seed": 2,
+   "violated": true,
+   "lb": 8,
+   "ub": 8,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 4.624572202000309
+  },
+  {
+   "n": 20,
+   "ratio": 0.5,
+   "seed": 3,
+   "violated": true,
+   "lb": 19,
+   "ub": 19,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 11.243796757999917
+  },
+  {
+   "n": 20,
+   "ratio": 0.5,
+   "seed": 4,
+   "violated": true,
+   "lb": 61,
+   "ub": 61,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 3.144006035000075
+  },
+  {
+   "n": 20,
+   "ratio": 0.75,
+   "seed": 0,
+   "violated": true,
+   "lb": 43,
+   "ub": 43,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 5.466973508000137
+  },
+  {
+   "n": 20,
+   "ratio": 0.75,
+   "seed": 1,
+   "violated": true,
+   "lb": 38,
+   "ub": 38,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 4.179529959999854
+  },
+  {
+   "n": 20,
+   "ratio": 0.75,
+   "seed": 2,
+   "violated": true,
+   "lb": 37,
+   "ub": 37,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 5.113990105000084
+  },
+  {
+   "n": 20,
+   "ratio": 0.75,
+   "seed": 3,
+   "violated": true,
+   "lb": 48,
+   "ub": 48,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 5.2316546740003105
+  },
+  {
+   "n": 20,
+   "ratio": 0.75,
+   "seed": 4,
+   "violated": true,
+   "lb": 81,
+   "ub": 81,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.7789280229999349
+  },
+  {
+   "n": 40,
+   "ratio": 0.25,
+   "seed": 0,
+   "violated": true,
+   "lb": 1,
+   "ub": 1,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.5433294020003814
+  },
+  {
+   "n": 40,
+   "ratio": 0.25,
+   "seed": 1,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.5596157330001006
+  },
+  {
+   "n": 40,
+   "ratio": 0.25,
+   "seed": 2,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.317647049000243
+  },
+  {
+   "n": 40,
+   "ratio": 0.25,
+   "seed": 3,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.19487315900005342
+  },
+  {
+   "n": 40,
+   "ratio": 0.25,
+   "seed": 4,
+   "violated": true,
+   "lb": 1,
+   "ub": 1,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.5543333969999367
+  },
+  {
+   "n": 40,
+   "ratio": 0.5,
+   "seed": 0,
+   "violated": true,
+   "lb": 6,
+   "ub": 6,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 11.99734066200017
+  },
+  {
+   "n": 40,
+   "ratio": 0.5,
+   "seed": 1,
+   "violated": true,
+   "lb": 2,
+   "ub": 2,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 1.9100089339999613
+  },
+  {
+   "n": 40,
+   "ratio": 0.5,
+   "seed": 2,
+   "violated": true,
+   "lb": 2,
+   "ub": 2,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 1.3620143849998385
+  },
+  {
+   "n": 40,
+   "ratio": 0.5,
+   "seed": 3,
+   "violated": true,
+   "lb": 3,
+   "ub": 3,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 4.6613115260001905
+  },
+  {
+   "n": 40,
+   "ratio": 0.5,
+   "seed": 4,
+   "violated": true,
+   "lb": 11,
+   "ub": 11,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 5.4255843309997545
+  },
+  {
+   "n": 40,
+   "ratio": 0.75,
+   "seed": 0,
+   "violated": true,
+   "lb": 19,
+   "ub": 19,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 16.231886006999957
+  },
+  {
+   "n": 40,
+   "ratio": 0.75,
+   "seed": 1,
+   "violated": true,
+   "lb": 10,
+   "ub": 10,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 14.695812376000049
+  },
+  {
+   "n": 40,
+   "ratio": 0.75,
+   "seed": 2,
+   "violated": true,
+   "lb": 12,
+   "ub": 12,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 17.08628576900037
+  },
+  {
+   "n": 40,
+   "ratio": 0.75,
+   "seed": 3,
+   "violated": true,
+   "lb": 9,
+   "ub": 13,
+   "gap": 0.3076923076923077,
+   "status": "feasible",
+   "time": 20.060970776999966
+  },
+  {
+   "n": 40,
+   "ratio": 0.75,
+   "seed": 4,
+   "violated": true,
+   "lb": 25,
+   "ub": 25,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 10.854128781000327
+  },
+  {
+   "n": 60,
+   "ratio": 0.25,
+   "seed": 0,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.6301641850000124
+  },
+  {
+   "n": 60,
+   "ratio": 0.25,
+   "seed": 1,
+   "violated": true,
+   "lb": 1,
+   "ub": 1,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 1.3299021309999262
+  },
+  {
+   "n": 60,
+   "ratio": 0.25,
+   "seed": 2,
+   "violated": true,
+   "lb": 1,
+   "ub": 1,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 1.2272218600000997
+  },
+  {
+   "n": 60,
+   "ratio": 0.25,
+   "seed": 3,
+   "violated": false,
+   "lb": 0,
+   "ub": 0,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.44305834399983723
+  },
+  {
+   "n": 60,
+   "ratio": 0.25,
+   "seed": 4,
+   "violated": true,
+   "lb": 2,
+   "ub": 2,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 3.6251643840000725
+  },
+  {
+   "n": 60,
+   "ratio": 0.5,
+   "seed": 0,
+   "violated": true,
+   "lb": 3,
+   "ub": 3,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 3.4657975020004415
+  },
+  {
+   "n": 60,
+   "ratio": 0.5,
+   "seed": 1,
+   "violated": true,
+   "lb": 6,
+   "ub": 7,
+   "gap": 0.14285714285714285,
+   "status": "feasible",
+   "time": 20.013540764000027
+  },
+  {
+   "n": 60,
+   "ratio": 0.5,
+   "seed": 2,
+   "violated": true,
+   "lb": 7,
+   "ub": 9,
+   "gap": 0.2222222222222222,
+   "status": "feasible",
+   "time": 20.013846164999904
+  },
+  {
+   "n": 60,
+   "ratio": 0.5,
+   "seed": 3,
+   "violated": true,
+   "lb": 2,
+   "ub": 2,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 0.47274519800021153
+  },
+  {
+   "n": 60,
+   "ratio": 0.5,
+   "seed": 4,
+   "violated": true,
+   "lb": 8,
+   "ub": 12,
+   "gap": 0.3333333333333333,
+   "status": "feasible",
+   "time": 20.045379242999843
+  },
+  {
+   "n": 60,
+   "ratio": 0.75,
+   "seed": 0,
+   "violated": true,
+   "lb": 11,
+   "ub": 15,
+   "gap": 0.26666666666666666,
+   "status": "feasible",
+   "time": 20.07071428099971
+  },
+  {
+   "n": 60,
+   "ratio": 0.75,
+   "seed": 1,
+   "violated": true,
+   "lb": 14,
+   "ub": 24,
+   "gap": 0.4166666666666667,
+   "status": "feasible",
+   "time": 20.01223868399984
+  },
+  {
+   "n": 60,
+   "ratio": 0.75,
+   "seed": 2,
+   "violated": true,
+   "lb": 20,
+   "ub": 24,
+   "gap": 0.16666666666666666,
+   "status": "feasible",
+   "time": 20.014069960999677
+  },
+  {
+   "n": 60,
+   "ratio": 0.75,
+   "seed": 3,
+   "violated": true,
+   "lb": 9,
+   "ub": 9,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 5.435753449999993
+  },
+  {
+   "n": 60,
+   "ratio": 0.75,
+   "seed": 4,
+   "violated": true,
+   "lb": 21,
+   "ub": 21,
+   "gap": 0.0,
+   "status": "optimal",
+   "time": 13.070599353000034
+  }
+ ],
+ "elapsed": 425.07799257000033
+}

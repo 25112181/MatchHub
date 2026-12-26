@@ -1,0 +1,5 @@
+name = "MatchHub"
+defaultTargets = ["GaleShapley"]
+
+[[lean_lib]]
+name = "GaleShapley"

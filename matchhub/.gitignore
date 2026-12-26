@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.coverage
+*.db
+web/node_modules/
+lean/.lake/
+lean/build.log
+.venv/

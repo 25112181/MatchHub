@@ -1,0 +1,23 @@
+# Chạy với PostgreSQL: DB_PASSWORD=<mật khẩu> docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: matchhub
+      POSTGRES_USER: matchhub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?đặt DB_PASSWORD trước khi chạy}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matchhub"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://matchhub:${DB_PASSWORD}@db/matchhub
+      MATCHHUB_DEMO_PASSWORD: ${MATCHHUB_DEMO_PASSWORD:-matchhub}
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  data:

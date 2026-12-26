@@ -1,0 +1,134 @@
+{
+  "matchhub_core/hopcroft_karp.py": {
+    "mutants": 72,
+    "killed": 31,
+    "timeout": 26,
+    "survived": [
+      {
+        "line": 112,
+        "kind": "so sánh"
+      },
+      {
+        "line": 35,
+        "kind": "hằng số"
+      },
+      {
+        "line": 36,
+        "kind": "hằng số"
+      },
+      {
+        "line": 41,
+        "kind": "điều khiển"
+      },
+      {
+        "line": 112,
+        "kind": "hằng số"
+      },
+      {
+        "line": 28,
+        "kind": "hằng số"
+      },
+      {
+        "line": 40,
+        "kind": "so sánh"
+      },
+      {
+        "line": 32,
+        "kind": "hằng số"
+      },
+      {
+        "line": 37,
+        "kind": "hằng số"
+      },
+      {
+        "line": 40,
+        "kind": "hằng số"
+      },
+      {
+        "line": 49,
+        "kind": "so sánh"
+      },
+      {
+        "line": 88,
+        "kind": "hằng số"
+      },
+      {
+        "line": 93,
+        "kind": "điều khiển"
+      },
+      {
+        "line": 49,
+        "kind": "hằng số"
+      },
+      {
+        "line": 83,
+        "kind": "hằng số"
+      }
+    ],
+    "score": 0.7917
+  },
+  "matchhub_core/rotations.py": {
+    "mutants": 89,
+    "killed": 71,
+    "timeout": 4,
+    "survived": [
+      {
+        "line": 70,
+        "kind": "hằng số"
+      },
+      {
+        "line": 112,
+        "kind": "toán tử"
+      },
+      {
+        "line": 48,
+        "kind": "so sánh"
+      },
+      {
+        "line": 48,
+        "kind": "hằng số"
+      },
+      {
+        "line": 66,
+        "kind": "hằng số"
+      },
+      {
+        "line": 139,
+        "kind": "toán tử"
+      },
+      {
+        "line": 173,
+        "kind": "toán tử"
+      },
+      {
+        "line": 42,
+        "kind": "hằng số"
+      },
+      {
+        "line": 48,
+        "kind": "hằng số"
+      },
+      {
+        "line": 51,
+        "kind": "hằng số"
+      },
+      {
+        "line": 63,
+        "kind": "so sánh"
+      },
+      {
+        "line": 101,
+        "kind": "toán tử"
+      },
+      {
+        "line": 139,
+        "kind": "hằng số"
+      },
+      {
+        "line": 62,
+        "kind": "hằng số"
+      }
+    ],
+    "score": 0.8427
+  }
+}
