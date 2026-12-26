@@ -21,7 +21,15 @@ def client():
 @pytest.fixture(scope="module")
 def auth(client):
     def get(name):
-        r = client.post("/api/login", json={"username": name, "password": "matchhub"})
+        password = (
+            os.environ.get("MATCHHUB_ADMIN_PASSWORD", "")
+            if name == "admin"
+            else "matchhub"
+        )
+        r = client.post(
+            "/api/login",
+            json={"username": name, "password": password}
+        )
         assert r.status_code == 200
         return {"Authorization": f"Bearer {r.json()['token']}"}
 
