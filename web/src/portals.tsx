@@ -23,7 +23,44 @@ export function Missed({ data }: { data: Explanation }) {
     </ol>
   );
 }
+function PasswordSettings() {
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const save = useAction();
 
+  return (
+    <Section title="Đổi mật khẩu" lead="Nên sử dụng mật khẩu riêng và khó đoán.">
+      <div className="form">
+        <input type="password" placeholder="Mật khẩu hiện tại"
+          value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} />
+        <input type="password" placeholder="Mật khẩu mới"
+          value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+        <input type="password" placeholder="Nhập lại mật khẩu mới"
+          value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+        <Notice note={save.note} />
+        <button className="primary" disabled={save.busy} onClick={() => {
+          if (newPassword.length < 8) {
+            return;
+          }
+          if (newPassword !== confirmPassword) {
+            return;
+          }
+          void save.run(async () => {
+            await api("/change-password", "POST", {
+              old_password: oldPassword,
+              new_password: newPassword,
+            });
+            setOldPassword("");
+            setNewPassword("");
+            setConfirmPassword("");
+            return "Đổi mật khẩu thành công.";
+          });
+        }}>Đổi mật khẩu</button>
+      </div>
+    </Section>
+  );
+}
 export function StudentPortal() {
   const { data, note, reload } = useLoad<StudentHome>("/student");
   const [form, setForm] = useState({ positions: [] as number[], friends: [] as number[], roommates: [] as number[] });
@@ -40,6 +77,7 @@ export function StudentPortal() {
         <h1>{data.me.name}</h1>
         <p>{data.me.code} · {data.me.major}. {closed ? "Đã đóng nhập nguyện vọng lúc" : "Sửa được đến"} {day(data.deadline)}.</p>
       </div>
+      <PasswordSettings />
       {data.published && (
         <Section title="Kết quả thực tập" lead={`Chế độ: ${data.published.mode}.`}>
           <div className="result">
@@ -83,6 +121,7 @@ export function CompanyPortal() {
     <>
       <div className="page-head"><h1>{data.company}</h1>
         <p>Xếp hạng người đăng ký từng vị trí, hạn đến {day(data.deadline)}. Người không được xếp hạng sẽ không được ghép vào vị trí đó.</p></div>
+      <PasswordSettings />
       {data.positions.map((p) => <Ranking key={p.id} p={p} closed={new Date(data.deadline) < new Date()} reload={reload} />)}
     </>
   );

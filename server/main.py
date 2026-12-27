@@ -20,9 +20,9 @@ from matchhub_core import Instance, InvalidInstance
 from matchhub_core.gale_shapley import student_optimal_python
 
 from . import seed, service
-from .auth import current_user, need, sign_in, hash_password
+from .auth import check_password, current_user, need, sign_in, hash_password
 from .db import (Base, Company, Login, Position, Preference, SessionLocal, Student, User, engine, get_db,
-                get_setting, set_setting)
+                 get_setting, set_setting)
 
 DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
 
@@ -128,6 +128,50 @@ def login(body: Credentials, db: Session = Depends(get_db)) -> dict[str, Any]:
     token, user = sign_in(db, body.username.strip(), body.password)
     return {"token": token, "role": user.role, "username": user.username}
 
+class PasswordChange(BaseModel):
+    old_password: str
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+@app.post("/api/change-password")
+def change_password(
+    body: PasswordChange,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    if not check_password(body.old_password, user.password):
+        raise HTTPException(400, "Mật khẩu hiện tại không đúng.")
+    user.password = hash_password(body.new_password)
+    db.commit()
+    return {"message": "Đổi mật khẩu thành công."}
+
+
+class PasswordChangeBeforeLogin(BaseModel):
+    username: str
+    old_password: str
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+@app.post("/api/change-password-before-login")
+def change_password_before_login(
+    body: PasswordChangeBeforeLogin,
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    username = body.username.strip()
+    user = db.scalar(select(User).where(User.username == username))
+
+    if user is None or user.role not in ("student", "company"):
+        raise HTTPException(400, "Thông tin tài khoản không hợp lệ.")
+
+    if username in ("sv004", "dn1"):
+        raise HTTPException(403, "Tài khoản demo không hỗ trợ đổi mật khẩu.")
+
+    if not check_password(body.old_password, user.password):
+        raise HTTPException(400, "Mật khẩu hiện tại không đúng.")
+
+    user.password = hash_password(body.new_password)
+    db.commit()
+    return {"message": "Đổi mật khẩu thành công."}
 
 # ---- Sinh viên ----------------------------------------------------------------------------------
 

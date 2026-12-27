@@ -124,3 +124,26 @@ form { display: grid; gap: 16px; } form label { display: grid; gap: 6px; font-we
   .why { position: static; } main { padding-inline: 16px; } .top { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Phóng to khu vực đăng nhập */
+.signin > section {
+  width: 100%;
+  max-width: 680px;
+  gap: 24px;
+  font-size: 1.1rem;
+}
+
+.signin h2 {
+  font-size: 2rem;
+}
+
+.signin input {
+  min-height: 52px;
+  font-size: 1.05rem;
+  padding: 14px 16px;
+}
+
+.signin button {
+  min-height: 50px;
+  font-size: 1.05rem;
+  padding: 12px 20px;
+}
