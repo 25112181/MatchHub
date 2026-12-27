@@ -335,13 +335,12 @@ def explain(mode: str, student: int, db: Session = Depends(get_db)) -> dict[str,
     return service.explain_student(prob, assigned, prob.student_index(student), names=True)
 
 
-@app.post("/api/admin/publish", dependencies=[admin])
-def publish(body: ModeRequest, db: Session = Depends(get_db)) -> dict[str, str]:
-    m = pick_mode(latest(db), body.mode)
-    set_setting(db, "published", {"mode": m["id"], "name": m["name"], "assigned": m["assigned"]})
+@app.post("/api/admin/reset-results", dependencies=[admin])
+def reset_results(db: Session = Depends(get_db)) -> dict[str, str]:
+    set_setting(db, "run", None)
+    set_setting(db, "published", None)
     db.commit()
-    return {"published": m["id"]}
-
+    return {"message": "Đã xóa kết quả cũ. Dữ liệu đăng ký và nguyện vọng được giữ nguyên."}
 
 @app.get("/api/admin/export", dependencies=[admin])
 def export(mode: str, db: Session = Depends(get_db)) -> Response:
