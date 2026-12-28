@@ -34,4 +34,4 @@ def test_blocking_pairs_with_ties():
         employer_rank,
         matching,
     )
-
+    assert blocked == [(0, 0)]
