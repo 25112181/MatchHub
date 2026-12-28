@@ -41,7 +41,7 @@ def blocking_pairs_with_ties(
     employer_rank: list[list[int]],
     matching: list[int],
 ) -> list[tuple[int, int]]:
-    assigned = [[] for _ in range(inst.m)]
+    assigned: list[list[int]] = [[] for _ in range(inst.m)]
 
     for s, p in enumerate(matching):
         if p >= 0:
