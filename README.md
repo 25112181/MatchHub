@@ -268,8 +268,8 @@ Chạy lại thực nghiệm: `python experiments/run_all.py`. Kết quả lưu 
 
 | Thành viên | Phần phụ trách chính | Đóng góp |
 |---|---|---|
-| Nguyễn Ngọc Minh Phượng (trưởng nhóm) | Phép quay, bạn cùng phòng, phân phòng, dịch vụ, Király, reset kết quả, đổi mật khẩu, giao diện điện thoại, triển khai web | 100% |
-| Lê Phương Linh | Gale–Shapley, kiểm chứng kết quả, cổng sinh viên, Lean | 100% |
-| Phạm Đông Phương | Hopcroft–Karp, Hungary, tỷ lệ ngành, thực nghiệm | 100% |
+| Nguyễn Ngọc Minh Phượng (trưởng nhóm) | Phép quay, bạn cùng phòng, phân phòng, dịch vụ, Király, reset kết quả, đổi mật khẩu, giao diện điện thoại, triển khai web | 33,34% |
+| Lê Phương Linh | Gale–Shapley, kiểm chứng kết quả, cổng sinh viên, Lean | 33,33% |
+| Phạm Đông Phương | Hopcroft–Karp, Hungary, tỷ lệ ngành, thực nghiệm | 33,33% |
 
 Nhóm có sử dụng công cụ AI (Claude) hỗ trợ sinh mã, chứng minh, kiểm thử và soạn thảo; chi tiết ở phụ lục báo cáo.
