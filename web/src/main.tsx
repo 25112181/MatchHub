@@ -86,7 +86,7 @@ function SignIn({ onDone }: { onDone: (s: Session) => void }) {
       <section>
         {!showLogin ? (
           <>
-            <h2>Đăng nhập với tư cách</h2>
+           <h2 className="role-title">Đăng nhập với tư cách</h2>
            <div className="role-choices">
   <button type="button" className="primary"
     onClick={() => {

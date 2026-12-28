@@ -147,3 +147,9 @@ form { display: grid; gap: 16px; } form label { display: grid; gap: 6px; font-we
   font-size: 1.05rem;
   padding: 12px 20px;
 }
+.role-title {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
