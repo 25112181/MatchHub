@@ -24,7 +24,7 @@ const DEMO = [["sv004", "Sinh viên"], ["dn1", "Doanh nghiệp"]];
 function SignIn({ onDone }: { onDone: (s: Session) => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [accountType, setAccountType] = useState<"student" | "company">("student");
+  const [accountType, setAccountType] = useState<"student" | "company" | "admin">("student");
   const [showLogin, setShowLogin] = useState(false);
   const [showChange, setShowChange] = useState(false);
   const [newPassword, setNewPassword] = useState("");
@@ -87,22 +87,31 @@ function SignIn({ onDone }: { onDone: (s: Session) => void }) {
         {!showLogin ? (
           <>
             <h2>Đăng nhập với tư cách</h2>
-            <div className="demo">
-              <button type="button" className="primary"
-                onClick={() => {
-                  setAccountType("student");
-                  setShowLogin(true);
-                }}>
-                Sinh viên
-              </button>
-              <button type="button" className="primary"
-                onClick={() => {
-                  setAccountType("company");
-                  setShowLogin(true);
-                }}>
-                Doanh nghiệp
-              </button>
-            </div>
+           <div className="role-choices">
+  <button type="button" className="primary"
+    onClick={() => {
+      setAccountType("student");
+      setShowLogin(true);
+    }}>
+    Sinh viên
+  </button>
+
+  <button type="button" className="primary"
+    onClick={() => {
+      setAccountType("company");
+      setShowLogin(true);
+    }}>
+    Doanh nghiệp
+  </button>
+
+  <button type="button" className="primary"
+    onClick={() => {
+      setAccountType("admin");
+      setShowLogin(true);
+    }}>
+    Quản trị viên
+  </button>
+</div>
           </>
         ) : (
           <form onSubmit={(e) => {
@@ -110,7 +119,11 @@ function SignIn({ onDone }: { onDone: (s: Session) => void }) {
             void enter(username, password);
           }}>
             <h2>
-              Đăng nhập {accountType === "student" ? "sinh viên" : "doanh nghiệp"}
+  Đăng nhập {
+    accountType === "student" ? "sinh viên" :
+    accountType === "company" ? "doanh nghiệp" :
+    "quản trị viên"
+  }
             </h2>
 
             <label>
