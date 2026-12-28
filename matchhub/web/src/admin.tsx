@@ -55,11 +55,29 @@ function Matching({ data, reload }: { data: Overview; reload: () => Promise<void
       <Section title="So sánh các chế độ ghép cặp"
         lead={run ? `Chạy lúc ${day(run.created)}. Bấm một hàng để xem chi tiết.` : "Chưa có kết quả nào."}
         action={<>
-          <label className="slider">Trọng số phía sinh viên: {num(alpha, 1)}
-            <input type="range" min={0} max={1} step={0.1} value={alpha} onChange={(e) => setAlpha(+e.target.value)} /></label>
-          <button className="primary" disabled={act.busy} onClick={() => act.run(async () => {
-            await api<Run>("/admin/run", "POST", { alpha }); setPicked(null); setWhy(null); await reload();
-          })}>Chạy ghép cặp</button>
+  <label className="slider">Trọng số phía sinh viên: {num(alpha, 1)}
+    <input type="range" min={0} max={1} step={0.1} value={alpha} onChange={(e) => setAlpha(+e.target.value)} />
+  </label>
+
+  <button disabled={act.busy} onClick={() => {
+    if (!window.confirm("Bạn có chắc muốn reset kết quả ghép cặp? Dữ liệu đăng ký và nguyện vọng sẽ được giữ nguyên.")) return;
+    act.run(async () => {
+      await api("/admin/reset-results", "POST");
+      setPicked(null);
+      setWhy(null);
+      await reload();
+      return "Đã reset kết quả ghép cặp thành công!";
+    });
+  }}>
+    Reset kết quả
+  </button>
+
+  <button className="primary" disabled={act.busy} onClick={() => act.run(async () => {
+    await api<Run>("/admin/run", "POST", { alpha });
+    setPicked(null);
+    setWhy(null);
+    await reload();
+    })}>Chạy ghép cặp</button>
         </>}>
         <Notice note={act.note} />
         {run && (
