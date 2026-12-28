@@ -1,220 +1,275 @@
-# MATCHHUB – HỆ THỐNG HỖ TRỢ GHÉP CẶP THỰC TẬP VÀ PHÂN PHÒNG KÝ TÚC XÁ
+# MatchHub – Hệ thống ghép cặp thực tập và phân phòng ký túc xá
 
-**Nền tảng hỗ trợ ghép cặp ổn định giữa sinh viên và vị trí thực tập, đồng thời nghiên cứu các phương pháp phân bổ có xét đến nguyện vọng, thứ tự ưu tiên và chỉ tiêu.**
+Ứng dụng web giải các bài toán phân bổ bằng **lý thuyết ghép cặp trên đồ thị**, kèm lời giải thích cho từng kết quả.
 
-Dự án thuộc học phần **Toán rời rạc** – Trường Đại học Việt Nhật, Đại học Quốc gia Hà Nội.
+Bài tập lớn học phần **Toán rời rạc** – đề tài 23 – Trường Đại học Việt Nhật, ĐHQGHN (2026).
+GV: Phạm Văn Khánh.
 
----
+- **Web demo:** https://matchhub-web.onrender.com
+- **Mã nguồn:** https://github.com/25112181/MatchHub
 
-## 1. Giới thiệu
+## Mục lục
 
-MatchHub là hệ thống hỗ trợ giải quyết bài toán ghép cặp giữa sinh viên và các vị trí thực tập dựa trên danh sách nguyện vọng của sinh viên, thứ tự ưu tiên của đơn vị tuyển dụng và số lượng chỉ tiêu của từng vị trí.
+1. [Bài toán](#1-bài-toán)
+2. [Chức năng theo vai trò](#2-chức-năng-theo-vai-trò)
+3. [Các chế độ ghép cặp](#3-các-chế-độ-ghép-cặp)
+4. [Thuật toán](#4-thuật-toán)
+5. [Kiến trúc](#5-kiến-trúc)
+6. [Cài đặt và chạy](#6-cài-đặt-và-chạy)
+7. [Hướng dẫn sử dụng](#7-hướng-dẫn-sử-dụng)
+8. [Định dạng dữ liệu CSV](#8-định-dạng-dữ-liệu-csv)
+9. [API](#9-api)
+10. [Kiểm thử và thực nghiệm](#10-kiểm-thử-và-thực-nghiệm)
+11. [Triển khai](#11-triển-khai)
+12. [Bảo mật](#12-bảo-mật)
+13. [Hạn chế và hướng phát triển](#13-hạn-chế-và-hướng-phát-triển)
+14. [Nhóm thực hiện](#14-nhóm-thực-hiện)
 
-Trong thực tế, việc phân bổ sinh viên vào các vị trí thực tập hoặc phòng ký túc xá cần xem xét nhiều điều kiện khác nhau. Nếu thực hiện thủ công, quá trình này có thể mất nhiều thời gian, khó kiểm soát và dễ phát sinh những kết quả không phù hợp với nguyện vọng của các bên.
+## 1. Bài toán
 
-Xuất phát từ vấn đề đó, nhóm xây dựng MatchHub nhằm:
-- Nghiên cứu và triển khai các thuật toán ghép cặp ổn định.
-- Hỗ trợ quản lý thông tin sinh viên, vị trí và nguyện vọng.
-- Tự động thực hiện quá trình ghép cặp theo các tiêu chí đã thiết lập.
-- Kiểm tra tính ổn định của kết quả thông qua việc xác định các cặp chặn.
-- Cung cấp giao diện trực quan để quản lý và theo dõi kết quả.
+Sinh viên có nguyện vọng, doanh nghiệp có người muốn nhận, mỗi vị trí chỉ có một số chỗ. Phân công thủ công dễ tạo ra **cặp chặn**: một sinh viên và một vị trí cùng thích nhau hơn kết quả được xếp. Khi đó hai bên có động cơ tự đổi. Một phương án không có cặp chặn gọi là **ổn định**.
 
-Hệ thống tập trung vào việc kết hợp cơ sở lý thuyết của bài toán ghép cặp với khả năng ứng dụng trong một sản phẩm phần mềm thực tế.
+Phân phòng ký túc xá và ghép bạn cùng phòng là các bài toán cùng loại: mỗi người có ưu tiên, tài nguyên có hạn.
 
-## 2. Các chức năng chính
+## 2. Chức năng theo vai trò
 
-| Phân hệ | Chức năng |
+### Sinh viên
+- Xếp hạng vị trí thực tập và lưu trước hạn chót.
+- Chọn, xếp hạng bạn muốn ở cùng.
+- Xem kết quả được công bố và lý do không đạt nguyện vọng cao hơn (không hiện tên người khác).
+
+### Doanh nghiệp
+- Xem người đăng ký từng vị trí và xếp hạng họ.
+- Người không được xếp hạng được hiểu là không chấp nhận.
+
+### Nhà trường
+- Đặt hạn chót, nhập dữ liệu từ CSV.
+- Chạy và so sánh các chế độ, xem đồ thị hai phía và cặp chặn.
+- Công bố kết quả, tải CSV, đặt lại kết quả.
+- Phân phòng, ghép phòng đôi, kiểm tra tỷ lệ ngành.
+- Xem Gale–Shapley chạy từng bước.
+
+## 3. Các chế độ ghép cặp
+
+| Chế độ | Mục tiêu | Ổn định |
+|---|---|---|
+| Ổn định, tốt nhất cho sinh viên | Mỗi sinh viên nhận vị trí tốt nhất có thể trong các nghiệm ổn định | Có |
+| Ổn định, tốt nhất cho doanh nghiệp | Ưu tiên phía doanh nghiệp | Có |
+| Ổn định, công bằng | Cực tiểu tổng thứ hạng của hai phía | Có |
+| Ổn định, Király | Xử lý đồng hạng, xấp xỉ số cặp tối đa | Ổn định yếu |
+| Nhiều cặp nhất | Ghép được nhiều sinh viên nhất | Không đảm bảo |
+| Tổng lợi ích lớn nhất | Cực đại tổng mức hài lòng | Không đảm bảo |
+
+> **Lưu ý về Király:** lõi thuật toán xử lý được đồng hạng, nhưng giao diện và tệp CSV hiện chỉ nhận thứ hạng không trùng nhau.
+
+## 4. Thuật toán
+
+Các thuật toán nằm trong `matchhub_core/`.
+
+| Thuật toán | Tệp | Dùng cho | Thời gian |
+|---|---|---|---|
+| Gale–Shapley có chỉ tiêu | `gale_shapley.py` | Ghép cặp ổn định | O(\|E\| log q) |
+| Király | `kiraly.py` | Đồng hạng phía doanh nghiệp | — |
+| Hopcroft–Karp | `hopcroft_karp.py` | Nhiều cặp nhất | O(\|E\|√\|V\|) |
+| Hungary | `hungarian.py` | Tổng lợi ích lớn nhất | O(n³) |
+| Phép quay, Dinic | `rotations.py`, `maxflow.py` | Ghép cặp công bằng | O(n²) cho phần tìm phép quay |
+| Irving, Tan | `roommates.py` | Bạn cùng phòng | O(n²) |
+| Tham lam, đổi chỗ, quy hoạch nguyên | `dormitory.py` | Phân phòng | Bài toán NP-khó |
+| Quy hoạch nguyên | `diversity.py` | Tỷ lệ ngành | Có giới hạn thời gian |
+
+### Tính chất chính
+- **Gale–Shapley:** dừng sau tối đa n·m lời đề nghị, kết quả ổn định và tối ưu cho phía đề nghị.
+- **Không thao túng:** khi sinh viên đề nghị, khai đúng nguyện vọng là lựa chọn tốt nhất cho sinh viên.
+- **Định lý bệnh viện nông thôn:** với danh sách nghiêm ngặt, mọi nghiệm ổn định ghép cùng một tập sinh viên.
+- **Bạn cùng phòng:** có thể không tồn tại nghiệm ổn định, khi đó hệ thống chỉ ra chu trình lẻ làm bằng chứng.
+
+### Kiểm chứng hình thức
+`lean/GaleShapley.lean` (Lean 4.24, không dùng Mathlib) chứng minh cho Gale–Shapley **một–một**: thuật toán dừng, kết quả hợp lệ, ổn định và tối ưu cho phía đề nghị. Bản có chỉ tiêu được chứng minh trên giấy trong báo cáo.
+
+## 5. Kiến trúc
+
+```
+web/            Giao diện React + TypeScript
+  │  REST, JSON
+server/         FastAPI: phân quyền, kiểm tra dữ liệu, giải thích
+  │  danh sách số nguyên          ↔  SQLite / PostgreSQL
+matchhub_core/  Thuật toán, không phụ thuộc web và cơ sở dữ liệu
+```
+
+| Thư mục | Nội dung |
 |---|---|
-| Sinh viên | Đăng nhập, xem thông tin, quản lý và sắp xếp nguyện vọng, theo dõi kết quả ghép cặp. |
-| Đơn vị tuyển dụng | Quản lý thông tin vị trí, chỉ tiêu và thứ tự ưu tiên sinh viên. |
-| Quản trị viên | Quản lý tài khoản, dữ liệu, vị trí, chỉ tiêu và quá trình ghép cặp. |
-| Ghép cặp | Thực hiện ghép cặp bằng các thuật toán được triển khai trong hệ thống. |
-| Kiểm tra kết quả | Xác định cặp chặn và đánh giá tính ổn định của kết quả ghép cặp. |
+| `matchhub_core/` | Thuật toán và kiểm chứng kết quả |
+| `server/` | API, đăng nhập, cơ sở dữ liệu, dữ liệu mẫu |
+| `web/` | Giao diện |
+| `tests/` | Kiểm thử tự động |
+| `experiments/` | Mã và kết quả thực nghiệm |
+| `scripts/` | Kiểm thử đột biến |
+| `lean/` | Chứng minh Lean 4 |
+| `data/` | Tệp CSV mẫu |
 
-### Một số chức năng bổ sung
+## 6. Cài đặt và chạy
 
-- Hỗ trợ thứ hạng ngang nhau ở phía doanh nghiệp trong phạm vi thuật toán Király được triển khai.
-- Chức năng đặt lại kết quả ghép cặp (Reset).
-- Chức năng đổi mật khẩu.
-- Giao diện có khả năng hiển thị trên máy tính và thiết bị di động.
-
-## 3. Các thuật toán được nghiên cứu và triển khai
-
-Dự án tập trung nghiên cứu ba thuật toán chính:
-
-### 3.1. Gale–Shapley
-
-Thuật toán Gale–Shapley giải quyết bài toán ghép cặp ổn định thông qua cơ chế đề xuất và từ chối.
-
-Các bên tham gia lần lượt đưa ra đề xuất theo thứ tự ưu tiên. Kết quả cuối cùng là một phương án ghép cặp ổn định theo điều kiện của bài toán.
-
-### 3.2. Irving
-
-Thuật toán Irving được nghiên cứu và triển khai cho bài toán ghép cặp ổn định một-một.
-
-Thuật toán sử dụng các giai đoạn xử lý để loại bỏ những lựa chọn không còn phù hợp, từ đó xác định khả năng tồn tại của phương án ghép cặp ổn định.
-
-### 3.3. Király
-
-Király được sử dụng để nghiên cứu bài toán ghép cặp có chỉ tiêu, trong đó một vị trí có thể tiếp nhận nhiều sinh viên.
-
-Dự án mở rộng kiểm thử với trường hợp doanh nghiệp có thể xếp hạng ngang nhau. Kết quả được đánh giá thông qua việc kiểm tra các cặp chặn và tính ổn định của phương án ghép cặp.
-
-**Lưu ý:** Phạm vi xử lý thứ hạng ngang nhau hiện tập trung ở phía doanh nghiệp; hệ thống chưa triển khai đầy đủ trường hợp ngang hạng ở cả hai phía.
-
-## 4. Quy trình sử dụng hệ thống
-
-Quy trình tổng quát gồm các bước:
-
-1. Quản trị viên chuẩn bị dữ liệu sinh viên và các vị trí thực tập.
-2. Đơn vị tuyển dụng thiết lập thông tin vị trí, chỉ tiêu và thứ tự ưu tiên.
-3. Sinh viên đăng nhập và gửi danh sách nguyện vọng.
-4. Quản trị viên lựa chọn thuật toán phù hợp để thực hiện ghép cặp.
-5. Hệ thống xử lý dữ liệu và tạo kết quả ghép cặp.
-6. Kết quả được kiểm tra thông qua việc xác định các cặp chặn.
-7. Người dùng theo dõi kết quả trên giao diện hệ thống.
-
-Quy trình này giúp quá trình phân bổ được thực hiện có hệ thống, hạn chế thao tác thủ công và hỗ trợ đánh giá chất lượng kết quả.
-
-## 5. Công nghệ sử dụng
-
-| Thành phần | Công nghệ |
-|---|---|
-| Backend | Python, FastAPI |
-| Frontend | Giao diện web |
-| Kiểm thử | Pytest |
-| Quản lý mã nguồn | Git, GitHub |
-| Triển khai | Docker, Render |
-
-Các công nghệ trên được sử dụng để xây dựng API, xử lý dữ liệu, triển khai thuật toán và cung cấp giao diện tương tác cho người dùng.
-
-## 6. Cài đặt và chạy dự án
-
-### 6.1. Yêu cầu môi trường
-
-- Python.
-- Git.
-- Node.js và npm nếu cần chạy riêng giao diện web.
-- Trình duyệt web hiện đại.
-
-### 6.2. Tải mã nguồn
+**Yêu cầu:** Python 3.11 trở lên, Node.js 22, Git.
 
 ```bash
 git clone https://github.com/25112181/MatchHub.git
 cd MatchHub
-```
-
-### 6.3. Cài đặt môi trường Python
-
-```bash
 python -m venv .venv
 ```
 
 Kích hoạt môi trường ảo:
 
-**Windows:**
-
 ```bash
-.venv\Scripts\activate
+source .venv/bin/activate      # macOS, Linux
+.venv\Scripts\activate         # Windows
 ```
 
-**macOS/Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-Cài đặt các thư viện:
+Cài thư viện và build giao diện:
 
 ```bash
 pip install -r requirements.txt
+cd web
+npm ci
+npm run build
+cd ..
 ```
 
-### 6.4. Chạy hệ thống
-
-Dự án sử dụng FastAPI cho phần xử lý phía máy chủ. Các biến môi trường và cấu hình cơ sở dữ liệu cần được thiết lập theo cấu hình triển khai của repository.
-
-Đối với môi trường phát triển, thực hiện theo cấu hình chạy Backend và Frontend được cung cấp trong mã nguồn.
-
-## 7. Kiểm thử và đánh giá
-
-Dự án sử dụng Pytest để kiểm tra các chức năng và thuật toán.
-
-Chạy toàn bộ kiểm thử:
+Đặt mật khẩu quản trị (ít nhất 12 ký tự) trước lần chạy đầu:
 
 ```bash
-python -m pytest -v
+export MATCHHUB_ADMIN_PASSWORD="mat-khau-cua-ban"      # macOS, Linux
+$env:MATCHHUB_ADMIN_PASSWORD="mat-khau-cua-ban"        # Windows PowerShell
 ```
 
-Chạy riêng kiểm thử thuật toán Király:
+Chạy:
 
 ```bash
-python -m pytest tests/test_kiraly.py -v
+python run.py
 ```
 
-Các nội dung kiểm thử tập trung vào:
+Mở http://localhost:8000. Có thể đổi cổng bằng `python run.py --port 9000`.
 
-- Kiểm tra tính đúng đắn của kết quả ghép cặp.
-- Kiểm tra các trường hợp có chỉ tiêu tại từng vị trí.
-- Kiểm tra trường hợp doanh nghiệp có thứ hạng ngang nhau.
-- Xác định và kiểm tra các cặp chặn.
-- Kiểm tra chức năng Reset và đổi mật khẩu.
-- Kiểm tra khả năng hiển thị trên các kích thước màn hình khác nhau.
+### Biến môi trường
 
-Kết quả kiểm thử được sử dụng để phát hiện lỗi, đánh giá tính đúng đắn và cải thiện hệ thống trong quá trình phát triển.
+| Biến | Ý nghĩa | Mặc định |
+|---|---|---|
+| `MATCHHUB_ADMIN_PASSWORD` | Mật khẩu `admin`, cần khi khởi tạo dữ liệu | Không có |
+| `MATCHHUB_DEMO_PASSWORD` | Mật khẩu tài khoản dùng thử | `matchhub` |
+| `DATABASE_URL` | Chuỗi kết nối cơ sở dữ liệu | `sqlite:///matchhub.db` |
+| `PORT` | Cổng chạy | `8000` |
 
-## 8. Triển khai hệ thống
+Để tạo lại dữ liệu mẫu khi dùng SQLite, dừng máy chủ, xóa `matchhub.db` rồi chạy lại.
 
-Dự án được cấu hình triển khai bằng Docker và Render.
+## 7. Hướng dẫn sử dụng
 
-Quy trình triển khai tổng quát:
+### Tài khoản dùng thử
 
-1. Đẩy mã nguồn lên GitHub.
-2. Kết nối repository với dịch vụ Render.
-3. Thiết lập các biến môi trường cần thiết.
-4. Tiến hành triển khai Backend.
-5. Kiểm tra trạng thái hoạt động của API.
-6. Truy cập giao diện web và kiểm tra các chức năng chính.
+| Vai trò | Tên đăng nhập | Mật khẩu |
+|---|---|---|
+| Sinh viên | `sv001` – `sv024` | `matchhub` |
+| Doanh nghiệp | `dn1` – `dn6` | `matchhub` |
+| Nhà trường | `admin` | giá trị của `MATCHHUB_ADMIN_PASSWORD` |
 
-**Repository:**  
-https://github.com/25112181/MatchHub
+Dữ liệu mẫu là dữ liệu giả: 24 sinh viên, 6 doanh nghiệp, 10 vị trí.
 
-**Website demo:**  
-https://matchhub-web.onrender.com
+### Quy trình một đợt ghép cặp
+1. Nhà trường đặt hạn chót và nhập dữ liệu.
+2. Sinh viên xếp hạng vị trí.
+3. Doanh nghiệp xếp hạng người đăng ký.
+4. Nhà trường bấm chạy ghép cặp, so sánh các chế độ.
+5. Bấm vào sinh viên để xem lý do.
+6. Chọn một phương án và công bố.
+7. Sinh viên, doanh nghiệp xem kết quả.
 
-## 9. Hạn chế và hướng phát triển
+## 8. Định dạng dữ liệu CSV
 
-Mặc dù đã triển khai các chức năng chính, hệ thống vẫn còn một số hạn chế:
+Tệp mã hóa **UTF-8**, tối đa 5 MB. Toàn bộ tệp được kiểm tra trước khi ghi, có lỗi thì không ghi dòng nào.
 
-- Chưa hỗ trợ đầy đủ thứ hạng ngang nhau ở cả hai phía.
-- Phạm vi thử nghiệm và dữ liệu thực tế còn hạn chế.
-- Cần tiếp tục cải thiện hiệu suất khi xử lý dữ liệu có quy mô lớn.
-- Cần tăng cường các cơ chế bảo mật và quản lý hoạt động của hệ thống.
-
-Trong tương lai, nhóm định hướng:
-- Mở rộng các trường hợp ghép cặp có thứ hạng ngang nhau.
-- Cải thiện hiệu quả xử lý của các thuật toán.
-- Bổ sung chức năng thống kê và theo dõi kết quả.
-- Tăng cường bảo mật và hoàn thiện giao diện.
-- Đánh giá hệ thống với dữ liệu thực tế có quy mô lớn hơn.
-
-## 10. Cấu trúc mã nguồn
-
-| Thành phần | Nội dung |
+| Tệp | Các cột |
 |---|---|
-| `server/` | Xử lý Backend, API và các chức năng phía máy chủ. |
-| `web/` | Giao diện người dùng của hệ thống. |
-| `tests/` | Các tệp kiểm thử tự động. |
-| `requirements.txt` | Danh sách thư viện Python cần thiết. |
-| `Dockerfile` | Cấu hình xây dựng và triển khai ứng dụng. |
-| `render.yaml` | Cấu hình triển khai dịch vụ trên Render. |
+| `students.csv` | `ma_sv,ho_ten,nganh,gioi_tinh` |
+| `positions.csv` | `ma_vt,doanh_nghiep,ten_vi_tri,chi_tieu` |
+| `student_prefs.csv` | `ma_sv,thu_tu,ma_vt` |
+| `position_prefs.csv` | `ma_vt,thu_tu,ma_sv` |
 
-## 11. Thông tin dự án
+Ví dụ `student_prefs.csv`:
 
-- **Tên dự án:** MatchHub.
-- **Học phần:** Toán rời rạc.
-- **Đơn vị:** Trường Đại học Việt Nhật – Đại học Quốc gia Hà Nội.
-- **Năm thực hiện:** 2026.
+```csv
+ma_sv,thu_tu,ma_vt
+SV001,1,VT10
+SV001,2,VT02
+```
 
----
-**MatchHub – Hỗ trợ ghép cặp ổn định và phân bổ vị trí.**
+## 9. API
+
+| Phương thức, đường dẫn | Quyền | Chức năng |
+|---|---|---|
+| `POST /api/login` | Tất cả | Đăng nhập |
+| `POST /api/change-password` | Đã đăng nhập | Đổi mật khẩu |
+| `POST /api/change-password-before-login` | Sinh viên, doanh nghiệp | Đổi mật khẩu từ màn hình đăng nhập |
+| `GET, PUT /api/student` | Sinh viên | Nguyện vọng và kết quả |
+| `GET /api/company` | Doanh nghiệp | Người đăng ký |
+| `PUT /api/company/positions/{id}` | Doanh nghiệp | Lưu xếp hạng |
+| `GET /api/admin/overview` | Nhà trường | Tổng quan |
+| `PUT /api/admin/deadline` | Nhà trường | Đặt hạn chót |
+| `POST /api/admin/import/{kind}` | Nhà trường | Nhập CSV |
+| `POST /api/admin/run` | Nhà trường | Chạy các chế độ |
+| `GET /api/admin/explain` | Nhà trường | Giải thích kết quả |
+| `POST /api/admin/publish` | Nhà trường | Công bố |
+| `GET /api/admin/export` | Nhà trường | Tải CSV |
+| `POST /api/admin/reset-results` | Nhà trường | Xóa kết quả, giữ dữ liệu |
+| `POST /api/admin/students/{username}/reset-password` | Nhà trường | Đặt lại mật khẩu sinh viên |
+| `POST /api/admin/dormitory` | Nhà trường | Phân phòng |
+| `POST /api/admin/roommates` | Nhà trường | Ghép phòng đôi |
+| `POST /api/admin/diversity` | Nhà trường | Tỷ lệ ngành |
+| `POST /api/lab/gale-shapley`, `/api/lab/roommates` | Đã đăng nhập | Chạy trên dữ liệu tự nhập |
+
+## 10. Kiểm thử và thực nghiệm
+
+```bash
+pip install -r requirements-dev.txt
+export MATCHHUB_ADMIN_PASSWORD="mat-khau-kiem-thu"
+NUMBA_DISABLE_JIT=1 pytest --cov     # macOS, Linux
+mypy
+cd lean && lake build
+```
+
+Trên Windows PowerShell, đặt `$env:NUMBA_DISABLE_JIT="1"` rồi chạy `pytest --cov`.
+
+Bộ kiểm thử gồm kiểm thử đơn vị, đối chứng với vét cạn và thư viện (SciPy, NetworkX, `matching`), kiểm thử thuộc tính bằng Hypothesis và kiểm thử API. GitHub Actions chạy kiểm thử Python, build giao diện và kiểm tra Lean.
+
+Chạy lại thực nghiệm: `python experiments/run_all.py`. Kết quả lưu ở `experiments/results/`. Thời gian chạy phụ thuộc máy.
+
+## 11. Triển khai
+
+`Dockerfile` build giao diện rồi đóng gói cùng máy chủ. `render.yaml` cấu hình dịch vụ web và PostgreSQL trên Render. Khi triển khai cần đặt `MATCHHUB_ADMIN_PASSWORD` trong phần biến môi trường.
+
+## 12. Bảo mật
+
+- Mật khẩu được băm bằng PBKDF2-SHA256.
+- Phiên đăng nhập hết hạn sau 8 giờ.
+- API kiểm tra quyền theo vai trò.
+- Tài khoản dùng thử có mật khẩu công khai. Trước khi dùng dữ liệu thật cần thay toàn bộ mật khẩu, dùng HTTPS và có sự đồng ý của sinh viên.
+
+## 13. Hạn chế và hướng phát triển
+
+**Hạn chế**
+- Chưa nhập được đồng hạng qua giao diện; chưa hỗ trợ đồng hạng phía sinh viên.
+- Thực nghiệm dùng dữ liệu tổng hợp.
+- Mỗi lần chỉ quản lý một đợt ghép cặp.
+
+**Hướng phát triển**
+- Cho doanh nghiệp xếp đồng hạng trên giao diện.
+- Quản lý nhiều đợt thực tập, ghi nhật ký quản trị.
+- Giới hạn số lần đăng nhập sai.
+- Thử nghiệm trên dữ liệu thực tế.
+
+## 14. Nhóm thực hiện
+
+| Thành viên | Phần phụ trách chính | Đóng góp |
+|---|---|---|
+| Nguyễn Ngọc Minh Phượng (trưởng nhóm) | Phép quay, bạn cùng phòng, phân phòng, dịch vụ, Király, reset kết quả, đổi mật khẩu, giao diện điện thoại, triển khai web | 100% |
+| Lê Phương Linh | Gale–Shapley, kiểm chứng kết quả, cổng sinh viên, Lean | 100% |
+| Phạm Đông Phương | Hopcroft–Karp, Hungary, tỷ lệ ngành, thực nghiệm | 100% |
+
+Nhóm có sử dụng công cụ AI (Claude) hỗ trợ sinh mã, chứng minh, kiểm thử và soạn thảo; chi tiết ở phụ lục báo cáo.
