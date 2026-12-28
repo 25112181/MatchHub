@@ -153,3 +153,37 @@ form { display: grid; gap: 16px; } form label { display: grid; gap: 6px; font-we
   margin-bottom: 10px;
   letter-spacing: -0.5px;
 }
+/* Phóng to giao diện đăng nhập */
+.signin {
+  max-width: 1160px;
+  gap: 96px;
+}
+
+/* Tiêu đề MatchHub */
+.pitch h1 {
+  font-size: 3.5rem;
+}
+
+/* Tiêu đề đăng nhập */
+.role-title {
+  font-size: 2.7rem;
+  margin-bottom: 14px;
+}
+
+/* Khoảng cách giữa 3 nút chọn vai trò */
+.role-choices {
+  display: flex;
+  gap: 12px;
+}
+
+.role-choices button {
+  padding: 15px 22px;
+  font-size: 17px;
+  border-radius: 8px;
+}
+
+/* Chữ giới thiệu */
+.pitch p {
+  font-size: 18px;
+  line-height: 1.7;
+}
