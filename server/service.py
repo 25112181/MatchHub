@@ -12,6 +12,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from matchhub_core import Instance, position_optimal, student_optimal
+from matchhub_core.kiraly import kiraly, employer_rank_matrix
 from matchhub_core.diversity import Rule, min_blocking_with_rules, rule_violations
 from matchhub_core.dormitory import allocate
 from matchhub_core.hopcroft_karp import maximum_matching
@@ -28,6 +29,7 @@ MODES = {
     "fair": "Ổn định, công bằng hai phía",
     "cardinality": "Nhiều cặp nhất",
     "utility": "Tổng lợi ích lớn nhất",
+    "kiraly": "Ổn định, xấp xỉ số cặp tối đa (Király)",
 }
 
 
@@ -97,6 +99,13 @@ def run_all(prob: Problem, alpha: float) -> dict[str, Any]:
     results = {
         "stable": student_optimal(inst).assigned,
         "stable_company": position_optimal(inst).assigned,
+       "kiraly": kiraly(
+    inst,
+    employer_rank_matrix(
+        [[[s] for s in prefs] for prefs in inst.position_prefs],
+        inst.n,
+    ),
+).matching,
         "fair": egalitarian_quota(inst),
         "cardinality": maximum_matching(inst.edges(), inst.quota).assigned,
         "utility": max_utility_matching(inst, utility),
